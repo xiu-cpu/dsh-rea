@@ -9,6 +9,26 @@ dsh plugin --profile "$env:DSH_PROFILE" add github:Fanqi89/dsh-rea#v1.1.0
 
 ---
 
+## v2.0.0 — 2026-12-20
+
+**主题：重构仓库为 DSH-REA 插件与 `agent-purge` + ZCode 一体化套件，全量脱敏净化。**
+
+### 新增
+
+- **`agent-purge/src/`**：内置并升级至 `agent-purge` **v0.2.42** 离线源码（已集成 Croli 适配、防白屏端口探活与 Windows `npm` 升级修复）。
+- **`agent-purge/personas/`**：收录全量 **21 套人设**（`neutral.md` + 20 套自定义/多模型人设，剔除运行态 `active.md` 与 `.build/`）。
+- **`agent-purge/patches/`**：独立维护幂等源码补丁（`apply-patches.mjs`、`croli.mjs`、`croli.ico`），清理个人盘符路径，升级上游后可随时复打并自检。
+- **`zcode/skills/`**：按标准 `<技能名>/SKILL.md` 结构收录 **23 个 ZCode 技能目录**。
+- **`scripts/install-agent-purge.ps1` & `一键安全导入配置.bat`**：统一安全增量导入脚本，支持 `-Reinstall`、`-SkipSkills`、`-SkipZCodeSwitch`、`-SkipPatches`、`-RecreateShortcut`，同时自动同步补丁到 `~/.agent-purge/patches/`。
+- **`agent-purge/README.md`**：补充套件结构、人设清单、补丁原理与常用命令说明。
+
+### 变更
+
+- 重写根目录 `README.md` 为统一导航文档；保留根目录 `package.json`、`dsh.plugin.json`、`cordis.patch.yml`、`locale/`、`docs/`、`scripts/` 与 `README-upstream.md`，保持 `dsh plugin add github:xiu-cpu/dsh-rea` 完整兼容。
+- 扩展 `.gitignore`，拦截 `window-profile/`、`stash/`、`state.json`、`footprints.json`、`*.lnk`、`*.vbs` 等本机运行态隐私文件。
+
+---
+
 ## v1.3.0 — 2026-10-21
 
 **主题：补齐 Linux 专属分析线（WSL 2 + Linux 工具链 + 可选 Linux REA 实例）。**

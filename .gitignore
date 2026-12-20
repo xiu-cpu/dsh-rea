@@ -2,3 +2,16 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# agent-purge 本机运行态与隐私数据（禁止提交）
+window-profile/
+stash/
+state.json
+footprints.json
+web-instance.json
+update-cache.json
+croli-targets.json
+agent-purge/personas/.build/
+agent-purge/personas/active.md
+*.lnk
+*.vbs
